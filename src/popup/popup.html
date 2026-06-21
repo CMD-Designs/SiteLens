@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>SiteLens</title>
+    <link rel="stylesheet" href="/dist/css/style.css" />
+  </head>
+  <body>
+    <main class="app">
+      <header class="topbar">
+        <div class="brand-mark" aria-hidden="true">
+          <img src="/images/icon-48.png" alt="" />
+        </div>
+        <div class="brand-copy">
+          <h1>SiteLens</h1>
+          <p>Website DNS, SEO, Page Health, Redirects and IP Intelligence</p>
+        </div>
+        <div class="status-pill" id="status-pill">Loading</div>
+      </header>
+
+      <section class="layout">
+        <nav class="sidebar" aria-label="SiteLens views">
+          <button class="nav-button active" type="button" data-view="overview">
+            Overview
+          </button>
+          <button class="nav-button" type="button" data-view="dns-info">
+            DNS Info
+          </button>
+          <button class="nav-button" type="button" data-view="health">
+            Page Health
+          </button>
+          <button class="nav-button" type="button" data-view="details">
+            SEO Details
+          </button>
+          <button class="nav-button" type="button" data-view="server">
+            Server
+          </button>
+          <button class="nav-button" type="button" data-view="redirects">
+            Redirects
+          </button>
+          <button class="nav-button" type="button" data-view="ip">
+            IP Intel
+          </button>
+          <button class="nav-button" type="button" data-view="dns">
+            DNS Tools
+          </button>
+          <button class="nav-button" type="button" data-view="settings">
+            Settings
+          </button>
+        </nav>
+
+        <section class="content">
+          <section
+            class="view active"
+            id="view-overview"
+            aria-labelledby="overview-title"
+          >
+            <div class="view-header">
+              <h2 id="overview-title">Overview</h2>
+              <div class="inline-actions compact">
+                <button
+                  class="secondary-button"
+                  id="refresh-report"
+                  type="button"
+                >
+                  Refresh
+                </button>
+                <button class="secondary-button" id="export-json" type="button">
+                  Export JSON
+                </button>
+                <button class="secondary-button" id="export-csv" type="button">
+                  Export CSV
+                </button>
+              </div>
+            </div>
+            <div class="panel-grid" id="overview-grid"></div>
+          </section>
+
+          <section
+            class="view"
+            id="view-dns-info"
+            aria-labelledby="dns-info-title"
+          >
+            <div class="view-header">
+              <h2 id="dns-info-title">DNS Info</h2>
+              <button
+                class="secondary-button"
+                id="refresh-dns-info"
+                type="button"
+              >
+                Refresh DNS
+              </button>
+            </div>
+            <div id="dns-info-panel"></div>
+          </section>
+
+          <section class="view" id="view-health" aria-labelledby="health-title">
+            <h2 id="health-title">Page Health</h2>
+            <div id="health-panel"></div>
+          </section>
+
+          <section
+            class="view"
+            id="view-details"
+            aria-labelledby="details-title"
+          >
+            <h2 id="details-title">SEO Details</h2>
+            <div id="details-panel"></div>
+          </section>
+
+          <section class="view" id="view-server" aria-labelledby="server-title">
+            <h2 id="server-title">Server</h2>
+            <div id="server-panel"></div>
+          </section>
+
+          <section
+            class="view"
+            id="view-redirects"
+            aria-labelledby="redirects-title"
+          >
+            <h2 id="redirects-title">Redirect Trace</h2>
+            <div id="redirects-panel"></div>
+          </section>
+
+          <section class="view" id="view-ip" aria-labelledby="ip-title">
+            <h2 id="ip-title">IP Intelligence</h2>
+            <div id="ip-panel"></div>
+          </section>
+
+          <section class="view" id="view-dns" aria-labelledby="dns-title">
+            <h2 id="dns-title">DNS Tools</h2>
+            <form class="dns-form" id="dns-form">
+              <input
+                id="dns-name"
+                type="text"
+                autocomplete="off"
+                placeholder="example.com"
+              />
+              <select id="dns-type" aria-label="DNS record type">
+                <option>A</option>
+                <option>AAAA</option>
+                <option>CNAME</option>
+                <option>MX</option>
+                <option>NS</option>
+                <option>TXT</option>
+                <option>SOA</option>
+                <option>CAA</option>
+                <option>DS</option>
+                <option>DNSKEY</option>
+                <option>SRV</option>
+                <option>PTR</option>
+              </select>
+              <button type="submit">Search</button>
+            </form>
+            <div class="inline-actions">
+              <button class="link-button" id="use-current-domain" type="button">
+                Use current domain
+              </button>
+              <button class="secondary-button" id="analyze-dns" type="button">
+                Analyze Domain
+              </button>
+            </div>
+            <div id="dns-panel"></div>
+          </section>
+
+          <section
+            class="view"
+            id="view-settings"
+            aria-labelledby="settings-title"
+          >
+            <h2 id="settings-title">Settings</h2>
+            <form class="settings-form" id="settings-form">
+              <label for="ipinfo-token">IPinfo Lite token</label>
+              <input
+                id="ipinfo-token"
+                type="password"
+                autocomplete="off"
+                placeholder="Paste token"
+              />
+              <button type="submit">Save Token</button>
+            </form>
+            <p class="muted settings-note">
+              IPinfo tokens stay in local extension storage. A shared
+              SiteLens-owned token should be served through a backend so it is
+              not exposed in the extension package.
+            </p>
+            <button class="danger-button" id="delete-cookies" type="button">
+              Delete Site Cookies
+            </button>
+            <p class="muted" id="settings-status"></p>
+          </section>
+        </section>
+      </section>
+    </main>
+
+    <script src="/dist/js/dom.js"></script>
+    <script src="/dist/js/popup.js"></script>
+  </body>
+</html>

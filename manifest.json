@@ -1,0 +1,54 @@
+{
+  "name": "SiteLens",
+  "short_name": "SiteLens",
+  "description": "Inspect page health, redirects, DNS records, and IP intelligence for the active site.",
+  "version": "1.0.0",
+  "manifest_version": 3,
+  "icons": {
+    "16": "/images/icon-16.png",
+    "32": "/images/icon-32.png",
+    "48": "/images/icon-48.png",
+    "64": "/images/icon-64.png",
+    "128": "/images/icon-128.png",
+    "256": "/images/icon-256.png"
+  },
+  "action": {
+    "default_title": "SiteLens",
+    "default_icon": {
+      "16": "/images/icon-16.png",
+      "32": "/images/icon-32.png",
+      "48": "/images/icon-48.png",
+      "64": "/images/icon-64.png",
+      "128": "/images/icon-128.png",
+      "256": "/images/icon-256.png"
+    },
+    "default_popup": "/dist/popup.html"
+  },
+  "commands": {
+    "_execute_action": {
+      "suggested_key": {
+        "default": "Ctrl+Shift+Space",
+        "mac": "MacCtrl+Shift+Space"
+      },
+      "description": "Open SiteLens"
+    }
+  },
+  "permissions": ["activeTab", "scripting", "storage", "tabs", "webRequest"],
+  "optional_permissions": ["cookies"],
+  "host_permissions": ["http://*/*", "https://*/*"],
+  "optional_host_permissions": ["http://*/*", "https://*/*"],
+  "background": {
+    "scripts": ["/dist/js/background.js"]
+  },
+  "content_security_policy": {
+    "extension_pages": "script-src 'self'; object-src 'self'"
+  },
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "sitelens@cmdesigns.dev",
+      "data_collection_permissions": {
+        "required": ["none"]
+      }
+    }
+  }
+}

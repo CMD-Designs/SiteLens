@@ -1,0 +1,13 @@
+.DS_Store
+
+# Rebuilt extension packages are release artifacts, not source.
+build/
+*.xpi
+*.zip
+
+# Old extracted signing metadata. These signatures are invalid after edits.
+META-INF/
+
+# Local dependency/cache output.
+node_modules/
+npm-debug.log*

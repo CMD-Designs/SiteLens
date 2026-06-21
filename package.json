@@ -1,0 +1,15 @@
+{
+  "name": "sitelens-extension",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Firefox-first page health, DNS, redirect, and IP intelligence extension.",
+  "scripts": {
+    "build": "node scripts/build.js",
+    "check": "npm run build && node --check src/background/background.js && node --check src/content/page-analysis.js && node --check src/popup/dom.js && node --check src/popup/popup.js && web-ext lint --source-dir . --ignore-files build docs src scripts AGENTS.md package.json package-lock.json README.md THIRD_PARTY_NOTICES.md .gitignore",
+    "lint": "npm run build && web-ext lint --source-dir . --ignore-files build docs src scripts AGENTS.md package.json package-lock.json README.md THIRD_PARTY_NOTICES.md .gitignore",
+    "package": "npm run build && web-ext build --source-dir . --artifacts-dir build --filename sitelens-firefox-local.xpi --overwrite-dest --ignore-files build docs src scripts AGENTS.md package.json package-lock.json README.md THIRD_PARTY_NOTICES.md .gitignore"
+  },
+  "devDependencies": {
+    "web-ext": "^7.11.0"
+  }
+}
