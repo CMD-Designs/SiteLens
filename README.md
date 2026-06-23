@@ -2,7 +2,10 @@
 
 SiteLens is a Firefox-first WebExtension for inspecting the active page's HTTP status, redirect path, SEO health signals, DNS records, response headers, and IP intelligence.
 
-Version `1.0.0` has been submitted to Firefox Add-ons and is awaiting Mozilla review.
+Version `1.0.0` is available from [Firefox Add-ons](https://addons.mozilla.org/en-US/firefox/addon/sitelens/).
+
+- [Install SiteLens](https://addons.mozilla.org/en-US/firefox/addon/sitelens/)
+- [Product and support page](https://cmd-designs.com/sitelens/)
 
 ## Features
 
