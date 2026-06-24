@@ -1,6 +1,6 @@
 # SiteLens
 
-SiteLens is a Firefox-first WebExtension for inspecting the active page's HTTP status, redirect path, SEO health signals, DNS records, response headers, and IP intelligence.
+SiteLens is a Firefox-first, cross-browser WebExtension for inspecting the active page's HTTP status, redirect path, SEO health signals, DNS records, response headers, and IP intelligence.
 
 Version `1.0.0` is available from [Firefox Add-ons](https://addons.mozilla.org/en-US/firefox/addon/sitelens/).
 
@@ -26,11 +26,13 @@ Requirements:
 ```sh
 npm ci
 npm run check
-npm run package
+npm run package:firefox
+npm run package:chrome
 unzip -t build/sitelens-firefox-local.xpi
+unzip -t build/sitelens-chrome-1.0.0.zip
 ```
 
-The package command writes `build/sitelens-firefox-local.xpi`.
+The package commands write `build/sitelens-firefox-local.xpi` and `build/sitelens-chrome-1.0.0.zip`.
 
 ## Source layout
 
@@ -38,10 +40,11 @@ The package command writes `build/sitelens-firefox-local.xpi`.
 - `dist/` contains generated runtime files and is intentionally tracked.
 - `images/` contains SiteLens extension icons and brand assets.
 - `scripts/build.js` reproduces `dist/` from `src/`.
+- `scripts/chrome-package.mjs` derives and validates the Chrome manifest and package staging tree.
 
 ## Privacy
 
-Page analysis and exports remain local. DNS lookups send the requested domain and record type to Cloudflare DNS over HTTPS. IP intelligence runs only when a user supplies an IPinfo Lite token, which Firefox stores in extension-local storage.
+Page analysis and exports remain local. DNS lookups send the requested domain and record type to Cloudflare DNS over HTTPS. IP intelligence runs only when a user supplies an IPinfo Lite token, which the browser stores in extension-local storage.
 
 ## Development model
 

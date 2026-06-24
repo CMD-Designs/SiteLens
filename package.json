@@ -5,9 +5,14 @@
   "description": "Firefox-first page health, DNS, redirect, and IP intelligence extension.",
   "scripts": {
     "build": "node scripts/build.js",
-    "check": "npm run build && node --check src/background/background.js && node --check src/content/page-analysis.js && node --check src/popup/dom.js && node --check src/popup/popup.js && web-ext lint --source-dir . --ignore-files build docs src scripts AGENTS.md package.json package-lock.json README.md THIRD_PARTY_NOTICES.md .gitignore",
-    "lint": "npm run build && web-ext lint --source-dir . --ignore-files build docs src scripts AGENTS.md package.json package-lock.json README.md THIRD_PARTY_NOTICES.md .gitignore",
-    "package": "npm run build && web-ext build --source-dir . --artifacts-dir build --filename sitelens-firefox-local.xpi --overwrite-dest --ignore-files build docs src scripts AGENTS.md package.json package-lock.json README.md THIRD_PARTY_NOTICES.md .gitignore"
+    "check": "npm run check:firefox && npm run check:chrome",
+    "check:source": "node --check src/background/background.js && node --check src/content/page-analysis.js && node --check src/popup/dom.js && node --check src/popup/popup.js && node --check scripts/chrome-package.mjs",
+    "check:firefox": "npm run build && npm run check:source && web-ext lint --source-dir . --ignore-files build docs publication src scripts .github AGENTS.md package.json package-lock.json README.md LICENSE TRADEMARKS.md SECURITY.md THIRD_PARTY_NOTICES.md .gitignore",
+    "check:chrome": "npm run build && npm run check:source && node scripts/chrome-package.mjs check",
+    "lint": "npm run check",
+    "package": "npm run package:firefox",
+    "package:firefox": "npm run build && web-ext build --source-dir . --artifacts-dir build --filename sitelens-firefox-local.xpi --overwrite-dest --ignore-files build docs publication src scripts .github AGENTS.md package.json package-lock.json README.md LICENSE TRADEMARKS.md SECURITY.md THIRD_PARTY_NOTICES.md .gitignore",
+    "package:chrome": "npm run build && node scripts/chrome-package.mjs package"
   },
   "devDependencies": {
     "web-ext": "^7.11.0"

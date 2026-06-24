@@ -200,7 +200,7 @@
   async function injectPageAnalysis(tabId) {
     await api.scripting.executeScript({
       target: { tabId },
-      files: ["/dist/js/content.js"],
+      files: ["dist/js/content.js"],
     });
 
     const results = await api.scripting.executeScript({
@@ -520,7 +520,7 @@
     removePersistedTabState(tabId);
   });
 
-  api.runtime.onMessage.addListener((message) => {
+  function handleMessage(message) {
     if (!message || !message.type) {
       return Promise.resolve({ ok: false, error: "Message type missing." });
     }
@@ -547,5 +547,10 @@
         ok: false,
         error: error && error.message ? error.message : String(error),
       }));
+  }
+
+  api.runtime.onMessage.addListener((message, sender, sendResponse) => {
+    handleMessage(message).then(sendResponse);
+    return true;
   });
 })();
